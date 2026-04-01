@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Rental Booking</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Inter', sans-serif; }
+
+    .hero {
+      background: url('https://images.pexels.com/photos/799443/pexels-photo-799443.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=750&w=1260') no-repeat center center/cover;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      position: relative;
+    }
+
+    .overlay { 
+      position: absolute; 
+      inset: 0; 
+      background: rgba(0,0,0,0.55); 
+    }
+
+    .content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center; /* Vertically center left-text and form */
+      max-width: 1200px;
+      width: 100%;
+      padding: 20px;
+    }
+
+    .left-text {
+      max-width: 50%;
+      margin: auto 0; /* Vertically center inside the flex parent */
+    }
+
+    .left-text h1 { font-size: 48px; font-weight: 700; }
+    .left-text p { margin: 20px 0; font-size: 16px; line-height: 1.6; }
+    .left-text .btn { background: #f1b10f; color: #000; font-weight: 600; padding: 12px 24px; border: none; }
+
+    .booking-form {
+      background: rgba(12,12,12,0.8); 
+      padding: 20px; 
+      margin-left: 30px; 
+      border-radius: 8px; 
+      width: 400px;
+    }
+
+    .booking-form h3 { font-size: 20px; font-weight: 600; margin-bottom: 20px; text-align: center; color: white; }
+    .booking-form .form-control, .booking-form .form-select { margin-bottom: 15px; border-radius: 4px; height: 45px; }
+    .booking-form .btn { background: #f1b10f; color: #000; font-weight: 600; width: 100%; padding: 12px; border: none; }
+
+    .rental-type { background: #ffffff; padding: 12px 15px; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 15px; }
+    .rental-type .form-check-input { accent-color: #f1b10f; transform: scale(1.2); margin-right: 6px; }
+    .rental-type .form-check-label { font-weight: 500; cursor: pointer; color: #000; }
+    .rental-type .form-label { color: #000; font-weight: 600; }
+
+    .messages { margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="overlay"></div>
+    <div class="content container">
+      
+      <!-- Left side text -->
+      <div class="left-text text-white">
+        <h5>THE ROYAL ESSENCE OF JOURNEY</h5>
+        <h1>RELAXED JOURNEY EVER</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      </div>
+
+      <!-- Booking form -->
+      <div class="booking-form">
+        <h3>Rent Your Car Today!</h3>
+
+        <!-- Messages -->
+        {% if messages %}
+          <div class="messages">
+            {% for message in messages %}
+              <div class="alert {% if message.tags %}alert-{{ message.tags }}{% else %}alert-info{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'bookingform' car.id %}">
+          {% csrf_token %}
+
+          <!-- Car selection -->
+          <select class="form-select" name="car" disabled>
+            <option value="{{ car.id }}" selected>{{ car.name }}</option>
+          </select>
+
+          <!-- Rental Type -->
+          <div class="rental-type">
+            <label class="form-label">Rental Type</label><br>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="rental_type" id="hourly" value="hourly" required>
+              <label class="form-check-label" for="hourly">Hourly</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="rental_type" id="daily" value="daily" required>
+              <label class="form-check-label" for="daily">Daily</label>
+            </div>
+          </div>
+
+          <input type="datetime-local" class="form-control" placeholder="Pickup Time" name="pickup_time" required>
+          <input type="datetime-local" class="form-control" placeholder="Dropoff Time" name="dropoff_time" required>
+          <input type="text" class="form-control" placeholder="Your Name" name="name" required>
+          <input type="email" class="form-control" placeholder="Email Address" name="email" required>
+          <input type="text" class="form-control" placeholder="Phone Number" name="phone" required>
+
+          <button type="submit" class="btn">CONFIRM</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

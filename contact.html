@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Rent Cars</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+      color: #333;
+    }
+    .navbar {
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+    .contact-container {
+      margin-top: 50px;
+    }
+    .row.equal-height {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .panel {
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .panel-heading {
+      border-radius: 10px 10px 0 0;
+      font-weight: bold;
+    }
+    .btn-primary {
+      border-radius: 6px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    .map-container {
+      margin-top: 15px;
+      flex: 1;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+    }
+    .map-holder {
+      width: 100%;
+      height: 250px;
+    }
+    .map-holder iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .info {
+      padding: 15px 20px;
+      background: #f8f8f8;
+      color: #333;
+      flex-shrink: 0;
+    }
+    .info h4 {
+      margin-top: 0;
+      color: #203a43;
+      font-weight: bold;
+    }
+    .info p {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+    .info strong {
+      color: #2c5364;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-inverse">
+  <div class="container-fluid">
+    <div class="navbar-header">
+      <a class="navbar-brand" href="#">Rent Cars Contact</a>
+    </div>
+    <ul class="nav navbar-nav navbar-right">
+      <li class="active"><a href="#"><span class="glyphicon glyphicon-envelope"></span> Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Contact Section -->
+<div class="container contact-container">
+  <div class="row equal-height">
+    
+    <!-- Contact Form Panel -->
+    <div class="col-md-7 col-sm-12" style="display: flex; flex-direction: column;">
+      <div class="panel panel-default" style="flex: 1;">
+        <div class="panel-heading text-center" style="background-color:#ff5e57; color:white">
+          <h3>📩 Contact Us</h3>
+        </div>
+        <div class="panel-body" style="flex: 1; display: flex; flex-direction: column;">
+          <p class="text-muted text-center">
+            Have questions or need assistance? Fill out the form below and we’ll get back to you shortly.
+          </p>
+          <hr>
+          <form style="flex: 1; display: flex; flex-direction: column;">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" class="form-control" placeholder="Subject" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <label for="message">Message</label>
+              <textarea id="message" class="form-control" placeholder="Type your message" required style="height: 100%;"></textarea>
+            </div>
+            <div class="text-right" style="margin-top: 10px;">
+              <button type="submit" class="btn btn-primary btn-lg">Send Message</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Office Info + Map Panel -->
+    <div class="col-md-5 col-sm-12" style="display: flex; flex-direction: column;">
+      <div class="panel panel-default" style="flex: 1;">
+        <div class="panel-heading text-center" style="background-color:#337ab7; color:white">
+          <h3>📍 Our Office & Location</h3>
+        </div>
+        <div class="panel-body" style="flex: 1; display: flex; flex-direction: column;">
+          <div class="info">
+            <p><strong>Rent Cars Pvt. Ltd.</strong></p>
+            <p>opposite to SSSIT, Near KPHB Metro, Hyderabad, Telangana, India</p>
+            <p><span class="glyphicon glyphicon-earphone"></span> +91 9867866789</p>
+            <p><span class="glyphicon glyphicon-envelope"></span> support@rentcars.com</p>
+          </div>
+          <div class="map-container" style="flex: 1; margin-top: 15px;">
+            <div class="map-holder">
+              <iframe 
+                src="https://www.google.com/maps?q=SSSIT,+Hyderabad,+Telangana&output=embed" 
+                allowfullscreen 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>

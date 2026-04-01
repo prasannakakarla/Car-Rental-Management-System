@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            padding: 20px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dashboard-container {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-header .gear-icon {
+            width: 40px;
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .dashboard-title {
+            font-size: 3em;
+            font-weight: 800;
+            color: #333;
+            text-align: center;
+        }
+
+        .dashboard-content-wrapper {
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+            align-items: flex-start;
+            width: 100%;
+        }
+        
+        .left-column {
+            flex: 2;
+            position: sticky;
+            top: 20px;
+        }
+
+        .right-column {
+            flex: 2;
+        }
+        
+        .car-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .car-card {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            display: flex;
+            padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            align-items: center;
+            width: 100%;
+        }
+
+        .car-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .car-image-container {
+            width: 150px;
+            height: 100px;
+            flex-shrink: 0;
+            margin-right: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .car-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .car-text-content {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            width: 100%;
+        }
+
+        .main-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .car-name-and-brand {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .car-name {
+            font-size: 1.25em;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .car-brand {
+            font-size: 1em;
+            color: #555;
+            margin: 0;
+        }
+        
+        .details-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .spec-item {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            font-size: 0.9em;
+            color: #777;
+            white-space: nowrap;
+        }
+
+        .spec-item .spec-label {
+            font-size: 0.8em;
+            color: #aaa;
+            margin-bottom: 2px;
+        }
+        
+        .spec-item .spec-value {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .car-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            margin-left: 20px;
+            gap: 10px;
+        }
+        
+        .action-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .edit-btn {
+            background-color: #e0eaf3;
+            color: #333;
+        }
+
+        .edit-btn:hover {
+            background-color: #cdd8e6;
+        }
+
+        .delete-btn {
+            background-color: #e0eaf3;
+            color: #dc3545;
+        }
+
+        .delete-btn:hover {
+            background-color: #cdd8e6;
+        }
+
+        /* Form Styling */
+        .form-container {
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 20px;
+            margin-bottom: 20px;
+            display: block !important;
+        }
+        .form-container h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        .form-container form div {
+            margin-bottom: 15px;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        .form-container input, .form-container select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .form-actions .save-btn {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .form-actions .cancel-btn {
+            background-color: #6c757d;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-left: 10px;
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Admin Dashboard</h1>
+        </div>
+
+        <div class="dashboard-content-wrapper">
+            <div class="left-column">
+                <div id="form-container" class="form-container">
+                    <h2 id="form-title">Add New Car</h2>
+                    <form id="car-form" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <input type="hidden" id="car-id" name="car_id">
+                        <div>
+                            <label for="name">Name:</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div>
+                            <label for="model">Model:</label>
+                            <input type="text" id="model" name="model" required>
+                        </div>
+                        <div>
+                            <label for="image">Image:</label>
+                            <input type="file" id="image" name="image">
+                        </div>
+                        <div>
+                            <label for="rating">Rating:</label>
+                            <input type="number" id="rating" name="rating" step="0.1" value="0.0" required>
+                        </div>
+                        <div>
+                            <label for="delivery">Delivery:</label>
+                            <input type="text" id="delivery" name="delivery" value="No" required>
+                        </div>
+                        <div>
+                            <label for="distance">Distance:</label>
+                            <input type="number" id="distance" name="distance" step="0.1" value="0.0" required>
+                        </div>
+                        <div>
+                            <label for="price">Price:</label>
+                            <input type="number" id="price" name="price" step="0.1" value="0.0" required>
+                        </div>
+                        <div>
+                            <label for="fee">Fee:</label>
+                            <input type="text" id="fee" name="fee" required>
+                        </div>
+                        <div>
+                            <label for="host">Host:</label>
+                            <select id="host" name="host">
+                                {% for host in hosts %}
+                                    <option value="{{ host.pk }}">{{ host.username }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="save-btn">Save</button>
+                            <button type="button" class="cancel-btn">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="right-column">
+                <div class="car-list" id="car-list-container">
+                    {% for car in cars %}
+                    <div class="car-card" 
+                        data-id="{{ car.pk }}" 
+                        data-name="{{ car.name }}" 
+                        data-brand="{{ car.brand }}" 
+                        data-model="{{ car.model }}" 
+                        data-rating="{{ car.rating }}" 
+                        data-delivery="{{ car.delivery }}" 
+                        data-distance="{{ car.distance }}" 
+                        data-price="{{ car.price }}" 
+                        data-fee="{{ car.fee }}"
+                        data-host="{{ car.host.pk }}">
+
+                        <div class="car-image-container">
+                            <img src="{{ car.image.url }}" alt="{{ car.name }}" alt="{{ car.name }}" class="car-image">
+
+                        </div>
+                        
+                        <div class="car-text-content">
+                            <div class="main-info">
+                                <div class="car-name-and-brand">
+                                    <h2 class="car-name">{{ car.name }}</h2>
+                                    <span class="car-brand">{{ car.brand }} {{ car.model }}</span>
+                                </div>
+                                
+                                <div class="details-row">
+                                    <div class="spec-item">
+                                        <span class="spec-label">Rating</span>
+                                        <span class="spec-value">{{ car.rating }}</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Delivery</span>
+                                        <span class="spec-value">{{ car.delivery }}</span>
+                                    </div>
+                                    <div class="spec-item">
+                                        <span class="spec-label">Price</span>
+                                        <span class="spec-value">₹{{ car.price }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="details-row">
+                                <div class="spec-item">
+                                    <span class="spec-label">Distance</span>
+                                    <span class="spec-value">{{ car.distance }} km</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Fee</span>
+                                    <span class="spec-value">{{ car.fee }}</span>
+                                </div>
+                                <div class="spec-item">
+                                    <span class="spec-label">Host</span>
+                                    <span class="spec-value">{{ car.host.username }}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="car-actions">
+                            <button class="action-btn edit-btn" data-id="{{ car.pk }}">✏️ Edit</button>
+                            <button class="action-btn delete-btn" data-id="{{ car.pk }}">🗑️ Delete</button>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p>No cars found.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const carForm = document.getElementById('car-form');
+            const formTitle = document.getElementById('form-title');
+            const saveBtn = carForm.querySelector('.save-btn');
+            const cancelBtn = carForm.querySelector('.cancel-btn');
+            const carListContainer = document.getElementById('car-list-container');
+            
+            const carIdInput = document.getElementById('car-id');
+            const nameInput = document.getElementById('name');
+            const modelInput = document.getElementById('model');
+            const imageInput = document.getElementById('image');
+            const ratingInput = document.getElementById('rating');
+            const deliveryInput = document.getElementById('delivery');
+            const distanceInput = document.getElementById('distance');
+            const priceInput = document.getElementById('price');
+            const feeInput = document.getElementById('fee');
+            const hostSelect = document.getElementById('host');
+
+            cancelBtn.style.display = 'none';
+
+            function resetForm() {
+                carForm.reset();
+                carIdInput.value = '';
+                formTitle.textContent = 'Add New Car';
+                saveBtn.textContent = 'Save';
+                cancelBtn.style.display = 'none';
+            }
+
+            cancelBtn.addEventListener('click', resetForm);
+
+            carListContainer.addEventListener('click', (event) => {
+                const target = event.target;
+                const carCard = target.closest('.car-card');
+                
+                if (!carCard) return;
+
+                const carData = carCard.dataset;
+                const carId = carData.id;
+
+                if (target.classList.contains('edit-btn')) {
+                    carIdInput.value = carData.id;
+                    nameInput.value = carData.name;
+                    modelInput.value = carData.model;
+                    ratingInput.value = carData.rating;
+                    deliveryInput.value = carData.delivery;
+                    distanceInput.value = carData.distance;
+                    priceInput.value = carData.price;
+                    feeInput.value = carData.fee;
+                    hostSelect.value = carData.host;
+
+                    formTitle.textContent = 'Edit Car';
+                    saveBtn.textContent = 'Update';
+                    cancelBtn.style.display = 'inline-block';
+
+                } else if (target.classList.contains('delete-btn')) {
+                    if (confirm('Are you sure you want to delete this car?')) {
+                        fetch(`{% url 'delete_car' 0 %}`.replace('0', carId), {
+                            method: 'POST',
+                            headers: {
+                                'X-CSRFToken': getCookie('csrftoken'),
+                            },
+                        }).then(response => {
+                            if (response.ok) {
+                                carCard.remove();
+                                resetForm();
+                            } else {
+                                alert('Error deleting the car.');
+                            }
+                        }).catch(error => {
+                            console.error('Error:', error);
+                            alert('An error occurred. Please try again.');
+                        });
+                    }
+                }
+            });
+
+            carForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const formData = new FormData(carForm);
+                const carId = carIdInput.value;
+                const url = carId ? `{% url 'edit_car' 0 %}`.replace('0', carId) : `{% url 'add_car' %}`;
+
+                fetch(url, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRFToken': getCookie('csrftoken'),
+                    },
+                }).then(response => {
+                    if (response.ok) {
+                        window.location.reload();
+                    } else {
+                        alert('Error saving the car.');
+                    }
+                }).catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred. Please try again.');
+                });
+            });
+
+            function getCookie(name) {
+                let cookieValue = null;
+                if (document.cookie && document.cookie !== '') {
+                    const cookies = document.cookie.split(';');
+                    for (let i = 0; i < cookies.length; i++) {
+                        const cookie = cookies[i].trim();
+                        if (cookie.startsWith(name + '=')) {
+                            cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                            break;
+                        }
+                    }
+                }
+                return cookieValue;
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

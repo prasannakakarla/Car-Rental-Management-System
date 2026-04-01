@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Top Cars in Hyderabad</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #f9f9f9;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .carousel-container {
+            position: relative;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 10px;
+            gap: 20px;
+        }
+
+        .car-card {
+            flex: 0 0 300px;
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .car-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+        }
+
+        .car-tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #1f4ca4;
+            color: white;
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        .car-info {
+            padding: 16px;
+        }
+
+        .car-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        .car-meta {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .car-rating {
+            display: flex;
+            align-items: center;
+            background: #008000;
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 4px 8px;
+            border-radius: 6px;
+            position: absolute;
+            bottom: 135px;
+            right: 10px;
+        }
+
+        .car-rating span {
+            margin-left: 6px;
+            font-weight: normal;
+        }
+
+        .car-footer {
+            padding: 0 16px 16px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .car-footer div {
+            margin-bottom: 6px;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .provider {
+            font-size: 12px;
+            color: #007BFF;
+            margin-top: 6px;
+        }
+
+        .arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: white;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .arrow-left {
+            left: -20px;
+        }
+
+        .arrow-right {
+            right: -20px;
+        }
+
+        @media (max-width: 600px) {
+            .arrow {
+                display: none;
+            }
+
+            .car-card {
+                flex: 0 0 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>🚗 Top Cars in Hyderabad</h2>
+
+    <div class="carousel-container">
+        <button class="arrow arrow-left" onclick="scrollCarousel(-1)">&#8592;</button>
+        <div class="carousel" id="carCarousel">
+            {% if cars %}
+                {% for car in cars %}
+                <div class="car-card">
+                  <img src="{{ car.image.url }}" alt="{{ car.name }}" width="400px" height="200px">
+
+
+                    
+                    <div class="car-rating">⭐ <span>Excellent</span></div>
+                    <div class="car-info container" style="margin-left:10px ;" >
+                        <div class="car-title">{{ car.name }}</div>
+                        <div class="car-meta">{{ car.model }}</div>
+                    </div>
+                    <div class="car-footer" style="margin-left:10px ;" >
+                        <div>🏠 {{ car.delivery }}</div>
+                        <div>📍 {{ car.distance }}</div>
+                        <div class="price">₹{{ car.price }}</div>
+                        <div class="provider">By {{ car.host.username }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No cars are currently available.</p>
+            {% endif %}
+        </div>
+        <button class="arrow arrow-right" onclick="scrollCarousel(1)">&#8594;</button>
+    </div>
+
+    <script>
+        const carousel = document.getElementById("carCarousel");
+        function scrollCarousel(direction) {
+            const scrollAmount = 320;
+            carousel.scrollBy({
+                left: scrollAmount * direction,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+</body>
+</html>
